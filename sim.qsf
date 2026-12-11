@@ -1,0 +1,105 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2013 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 13.1.0 Build 162 10/23/2013 SJ Full Version
+# Date created = 14:47:49  June 26, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		sim_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE40F23C8
+set_global_assignment -name TOP_LEVEL_ENTITY simple_cpu
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "14:47:49  JUNE 26, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION 13.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name VERILOG_FILE step_counter.v
+set_global_assignment -name VERILOG_FILE control_unit.v
+set_global_assignment -name VERILOG_FILE simple_cpu.v
+set_global_assignment -name VERILOG_FILE regn.v
+set_global_assignment -name VERILOG_FILE bus_mux.v
+set_global_assignment -name VERILOG_FILE alu.v
+set_global_assignment -name VERILOG_FILE key_debounce.v
+set_global_assignment -name VERILOG_FILE cpu_hardware_top.v
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_location_assignment PIN_R5 -to sw_din7
+set_location_assignment PIN_V6 -to sw_din8
+set_location_assignment PIN_V7 -to sw_din9
+set_location_assignment PIN_AB12 -to sw_din10
+set_location_assignment PIN_P5 -to sw_din11
+set_location_assignment PIN_V3 -to sw_din12
+set_location_assignment PIN_U7 -to sw_din13
+set_location_assignment PIN_Y4 -to sw_din14
+set_location_assignment PIN_W6 -to sw_din15
+set_location_assignment PIN_U12 -to sw_resetn_raw
+set_location_assignment PIN_R2 -to sw_run_raw
+set_location_assignment PIN_G1 -to clk
+set_location_assignment PIN_T13 -to seg[7]
+set_location_assignment PIN_R14 -to seg[6]
+set_location_assignment PIN_R15 -to seg[5]
+set_location_assignment PIN_P16 -to seg[4]
+set_location_assignment PIN_N16 -to seg[3]
+set_location_assignment PIN_H16 -to seg[2]
+set_location_assignment PIN_H14 -to seg[1]
+set_location_assignment PIN_H15 -to seg[0]
+set_global_assignment -name CDF_FILE Chain1.cdf
+set_location_assignment PIN_R16 -to digit_sel[2]
+set_location_assignment PIN_P17 -to digit_sel[1]
+set_location_assignment PIN_N17 -to digit_sel[0]
+set_location_assignment PIN_B12 -to sw_key1
+set_location_assignment PIN_B11 -to sw_key2
+set_location_assignment PIN_V4 -to sw_key3
+set_location_assignment PIN_P4 -to sw_din5
+set_location_assignment PIN_T5 -to sw_din6
+set_location_assignment PIN_T4 -to key_resetn
+set_location_assignment PIN_P3 -to key_run
+set_location_assignment PIN_AA11 -to sw_din4
+set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR "D:/Users/er/Desktop/qu/simulation/qsim/" -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
+set_global_assignment -name VECTOR_WAVEFORM_FILE simple_cpu.vwf
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[7]
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
