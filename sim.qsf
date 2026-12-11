@@ -65,8 +65,6 @@ set_location_assignment PIN_V3 -to sw_din12
 set_location_assignment PIN_U7 -to sw_din13
 set_location_assignment PIN_Y4 -to sw_din14
 set_location_assignment PIN_W6 -to sw_din15
-set_location_assignment PIN_U12 -to sw_resetn_raw
-set_location_assignment PIN_R2 -to sw_run_raw
 set_location_assignment PIN_G1 -to clk
 set_location_assignment PIN_T13 -to seg[7]
 set_location_assignment PIN_R14 -to seg[6]
@@ -76,7 +74,6 @@ set_location_assignment PIN_N16 -to seg[3]
 set_location_assignment PIN_H16 -to seg[2]
 set_location_assignment PIN_H14 -to seg[1]
 set_location_assignment PIN_H15 -to seg[0]
-set_global_assignment -name CDF_FILE Chain1.cdf
 set_location_assignment PIN_R16 -to digit_sel[2]
 set_location_assignment PIN_P17 -to digit_sel[1]
 set_location_assignment PIN_N17 -to digit_sel[0]
@@ -88,7 +85,7 @@ set_location_assignment PIN_T5 -to sw_din6
 set_location_assignment PIN_T4 -to key_resetn
 set_location_assignment PIN_P3 -to key_run
 set_location_assignment PIN_AA11 -to sw_din4
-set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR "D:/Users/er/Desktop/qu/simulation/qsim/" -section_id eda_simulation
+set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR "simulation/qsim/" -section_id eda_simulation
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_simulation
 set_global_assignment -name VECTOR_WAVEFORM_FILE simple_cpu.vwf
 set_instance_assignment -name CURRENT_STRENGTH_NEW 16MA -to seg[5]

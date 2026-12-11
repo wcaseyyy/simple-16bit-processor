@@ -7,15 +7,13 @@ module simple_cpu
     output Done,
     
     output [15:0] R0, R1, R2, R3,
-    output [15:0] R4, R5, R6, R7,
-	 output [15:0] Bus_line,
-	 output [8:0] IR_reg;
+    output [15:0] R4, R5, R6, R7
 );
 
 // 内部总线与中间信号
-//wire [15:0] Bus_line;
+wire [15:0] Bus_line;
 wire [15:0] A_reg, G_reg;
-//wire [8:0] IR_reg;
+wire [8:0] IR_reg;
 wire [15:0] addsub_result;
 wire [1:0] step;
 

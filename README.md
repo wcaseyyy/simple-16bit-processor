@@ -79,7 +79,7 @@
 | `step_counter.v` | `step_counter` | 2 位节拍计数器，产生 T0~T3 |
 | `cpu_hardware_top.v` | `cpu_hardware_top` | 上板顶层：按键消抖、拨码拼 DIN、数码管动态扫描 |
 | `key_debounce.v` | `key_debounce` | 20 ms 按键消抖（50 MHz 下计数 100 万） |
-| `seg8_display.v` | `seg8_display` | 8 位数码管扫描驱动（早期版本，见"注意事项"） |
+| `seg8_display.v` | `seg8_display` | 8 位数码管动态扫描驱动（左右各一个 16 位值，1 kHz 刷新），由 `cpu_hardware_top` 例化 |
 
 ## 4. 功能仿真
 
@@ -105,20 +105,19 @@
 | `clk` | G1 | 50 MHz 时钟 |
 | `key_resetn` | T4 | 复位按键 |
 | `key_run` | P3 | 运行按键（按下使 `run = 1`） |
-| `sw_din15..din5` | W6, Y4, U7, V3, P5, AB12, V7, V6, R5, T5, P4 | 12 位拨码，拼接为 `DIN[15:4]`，`DIN[3:0] = 0`（`sw_din4` 未分配引脚） |
+| `sw_din15..din4` | W6, Y4, U7, V3, P5, AB12, V7, V6, R5, T5, P4, AA11 | 12 位拨码，拼接为 `DIN[15:4]`，`DIN[3:0] = 0` |
 | `sw_key1/2/3` | B12 / B11 / V4 | 显示切换：R0-R1（默认）/ R2-R3 / R4-R5 / R6-R7 |
 | `seg[7:0]` | T13, R14, R15, P16, N16, H16, H14, H15 | 共阴数码管段码（`seg[7]` 恒 0） |
 | `digit_sel[2:0]` | R16, P17, N17 | 3-8 译码位选 |
 
-显示逻辑：8 位数码管分左右两组，各显示一个 16 位寄存器的 4 位十六进制数；扫描分频计数到 50000（约 1 kHz 刷新），按键 1/2/3 分别切换显示的寄存器对。
+显示逻辑：8 位数码管由 `seg8_display` 统一扫描（位扫描 1 kHz，整帧约 125 Hz），左右两组各显示一个 16 位寄存器的 4 位十六进制数；按键 1/2/3 切换显示的寄存器对。
 
 ## 6. 注意事项
 
-1. `seg8_display.v` 未被任何模块例化——`cpu_hardware_top.v` 内部自带了一套扫描与段码逻辑，两者功能重叠，保留仅作参考。
-2. `simple_cpu.v` 额外引出 `Bus_line`、`IR_reg` 两个调试端口，`cpu_hardware_top` 未连接（输出悬空不影响综合）。
-3. `.qsf` 中遗留 `sw_resetn_raw`（U12）、`sw_run_raw`（R2）两个旧引脚约束，与当前顶层端口名不一致，可删除或改名后复用。
-4. 仓库不含 `db/`、`incremental_db/`、`output_files/`、`simulation/` 等编译产物和 `*.bak` 备份，克隆后需重新全编译。
-5. 拨码只有 12 位，`DIN[3:0]` 固定为 0，因此立即数只能输入 16 的倍数；若需完整 16 位，可把 `sw_key` 改为拨码或改用串行输入。
+1. 仓库不含 `db/`、`incremental_db/`、`output_files/`、`simulation/` 等编译产物和 `*.bak` 备份，克隆后需重新全编译。
+2. 拨码只有 12 位，`DIN[3:0]` 固定为 0，因此立即数只能输入 16 的倍数；若需完整 16 位，可把 `sw_key` 改为拨码或改用串行输入。
+3. `sim.qsf` 的 `TOP_LEVEL_ENTITY` 保持为 `simple_cpu`（配合 `simple_cpu.vwf` 做功能仿真）。上板前需在 Assignments → Device → 顶层实体中改为 `cpu_hardware_top`，否则引脚约束对不上、生成的 `sof` 无法在板上运行。
+4. `Bus_line`、`IR_reg` 为 `simple_cpu` 内部调试节点，不再作为端口引出，功能仿真时仍可在波形窗口中直接添加观察。
 
 ## 7. 文件说明
 
@@ -130,9 +129,9 @@
 ├── regn.v                参数化寄存器
 ├── step_counter.v        2 位节拍计数器
 ├── simple_cpu.v          处理器内核顶层
-├── cpu_hardware_top.v    上板顶层（消抖 + 数码管）
+├── cpu_hardware_top.v    上板顶层（消抖 + 拨码 + 数码管）
 ├── key_debounce.v        按键消抖
-├── seg8_display.v        数码管驱动（未例化）
+├── seg8_display.v        数码管扫描驱动
 ├── sim.qpf                Quartus 工程
 ├── sim.qsf                引脚与器件约束
 ├── sim.qws                工程工作区
